@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winga DNS</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #101010;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 25px;
+}
+
+.container { max-width: 850px; margin: auto; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.logo {
+  background: #ff6600;
+  color: #111;
+  padding: 12px;
+  border-radius: 13px;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.brand { font-size: 24px; font-weight: bold; }
+.brand span { color: #ff6600; }
+
+.subtitle { color: #888; font-size: 12px; margin-top: 5px; }
+
+.card {
+  background: #1a1a1a;
+  border: 1px solid #292929;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status h2 { font-size: 19px; }
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #777;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+
+.status-text { color: #999; font-size: 13px; }
+
+.shield {
+  text-align: center;
+  padding: 35px 10px;
+}
+
+.shield-icon { font-size: 65px; margin-bottom: 15px; }
+
+.shield h2 { font-size: 23px; margin-bottom: 8px; }
+
+.shield p { color: #888; font-size: 13px; }
+
+button {
+  background: #ff6600;
+  border: none;
+  border-radius: 10px;
+  color: #111;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 14px 35px;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+button:hover { background: #ff8533; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat { color: #888; font-size: 13px; }
+.number { font-size: 27px; margin-top: 10px; font-weight: bold; }
+
+footer { text-align: center; color: #555; font-size: 12px; padding: 20px; }
+
+@media(max-width:500px) {
+  body { padding: 15px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">W</div>
+  <div>
+    <div class="brand">Winga <span>DNS</span></div>
+    <div class="subtitle">YOUR NETWORK. YOUR CONTROL.</div>
+  </div>
+</header>
+
+<div class="card status">
+  <h2>Protection Status</h2>
+  <div class="status-text">
+    <span class="dot" id="dot"></span>
+    <span id="status">Not connected</span>
+  </div>
+</div>
+
+<div class="card shield">
+  <div class="shield-icon">🛡️</div>
+  <h2 id="heading">Your protection is off</h2>
+  <p id="description">Connect to enable your DNS protection.</p>
+  <button id="toggle">Enable Protection</button>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="stat">Ads blocked</div>
+    <div class="number" id="blocked">0</div>
+  </div>
+  <div class="card">
+    <div class="stat">DNS requests</div>
+    <div class="number" id="requests">0</div>
+  </div>
+</div>
+
+<footer>Winga DNS • Version 0.1.0 • Made with Winga</footer>
+</div>
+
+<script>
+let active = false;
+
+const toggle = document.getElementById("toggle");
+
+toggle.addEventListener("click", () => {
+  active = !active;
+
+  document.getElementById("status").textContent =
+    active ? "Demo active" : "Not connected";
+
+  document.getElementById("heading").textContent =
+    active ? "Protection demo is on" : "Your protection is off";
+
+  document.getElementById("description").textContent =
+    active ? "Interface demo only. DNS filtering is not running." :
+    "Connect to enable your DNS protection.";
+
+  document.getElementById("dot").style.background =
+    active ? "#ff6600" : "#777";
+
+  toggle.textContent =
+    active ? "Disable Demo" : "Enable Protection";
+});
+</script>
+</body>
+</html>
